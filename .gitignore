@@ -1,0 +1,62 @@
+# ======================
+# Maize_DL_Server .gitignore
+# ======================
+
+# --- Large CSV/Data files (multi-GB) ---
+*.csv
+*.parquet
+*.txt
+*.tsv
+*.hmp.txt
+*.vcf
+
+# --- Model weights (.pth) ---
+*.pth
+
+# --- Log files ---
+*.log
+
+# --- Python cache & compiled ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+
+# --- IDE ---
+.idea/
+
+# --- Results & generated outputs ---
+results/
+results_*/
+gated_results/
+visualization_results/
+fold_models*/
+
+# --- Data directories (contain only large data) ---
+data/
+data_ori/
+data_test/
+
+# --- Jupyter/IPython ---
+*.ipynb_checkpoints/
+.ipynb_checkpoints/
+
+# --- Environment ---
+.env
+.venv
+env/
+venv/
+ENV/
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# --- Keep important small files ---
+# cross_validation_results JSONs are small and useful
+!cross_validation_results*.json
+!requirements.txt
+

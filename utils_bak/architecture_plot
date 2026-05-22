@@ -1,0 +1,20 @@
+import graphviz
+
+def render_architecture():
+    dot = graphviz.Digraph(comment='GE-SelectiveNet Architecture')
+
+    dot.node('G', 'Genotype Input')
+    dot.node('E', 'Environment Input')
+    dot.node('S', 'Sparse Feature Selector')
+    dot.node('GE', 'Genotype Encoder')
+    dot.node('EE', 'Environment Encoder')
+    dot.node('CA', 'Cross Attention Fusion')
+    dot.node('P', 'Predictor')
+    dot.node('O', 'Output')
+
+    dot.edges(['GS', 'SGE', 'EECA'])
+    dot.edge('GE', 'CA')
+    dot.edge('CA', 'P')
+    dot.edge('P', 'O')
+
+    dot.render('ge_selectivenet_full_architecture', format='png', cleanup=True)
